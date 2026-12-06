@@ -77,7 +77,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[100svh] min-h-[640px] bg-[#999D9E] text-white overflow-hidden flex flex-col justify-end"
+      className="relative w-full h-[100svh] min-h-[640px] bg-[#1C1D20] text-white overflow-hidden flex flex-col justify-end"
     >
       {/* Centered Portrait Placeholder with Scroll Parallax */}
       <div
@@ -88,7 +88,7 @@ export function HeroSection() {
       </div>
 
       {/* Left Floating Location Pill (flat left edge, rounded right) */}
-      <div className="hidden sm:flex absolute left-0 top-[44%] -translate-y-1/2 z-20 items-center gap-5 bg-[#1C1D20] text-white pl-7 pr-4 py-3.5 rounded-r-full shadow-lg">
+      <div className="hidden sm:flex absolute left-0 top-[44%] -translate-y-1/2 z-20 items-center gap-5 bg-[#27282c] text-white pl-7 pr-4 py-3.5 rounded-r-full shadow-lg">
         <div className="text-sm leading-snug font-normal text-white/95">
           <p>Located in</p>
           <p className="font-medium">{PROFILE.locationShort}</p>
