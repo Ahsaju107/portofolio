@@ -7,6 +7,7 @@ import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { SideDrawer } from "@/components/SideDrawer";
 import { PageTransition } from "@/components/PageTransition";
+import { CustomCursor } from "@/components/CustomCursor";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({
             <SideDrawer />
             <main className="relative w-full overflow-x-clip">{children}</main>
             <PageTransition />
+            <CustomCursor />
           </TransitionProvider>
         </SmoothScrollProvider>
       </body>
