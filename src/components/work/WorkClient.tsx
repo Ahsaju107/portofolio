@@ -12,6 +12,7 @@ import { MagneticButton } from "../MagneticButton";
 import { ProjectArtwork } from "../ProjectArtwork";
 import { ProjectDetailModal } from "../ProjectDetailModal";
 import { CurvedFooter } from "../CurvedFooter";
+import { PopcornText } from "../TextAnimations";
 
 type FilterOption = "All" | ProjectFilterCategory;
 
@@ -94,9 +95,13 @@ export function WorkClient() {
       >
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12 md:px-20">
           {/* Headline */}
-          <h1 className="max-w-4xl text-[clamp(2.75rem,6.8vw,5.75rem)] font-normal leading-[1.05] tracking-[-0.03em] mb-12 sm:mb-16">
+          <PopcornText
+            as="h1"
+            triggerOnScroll={false}
+            className="max-w-4xl text-[clamp(2.75rem,6.8vw,5.75rem)] font-normal leading-[1.05] tracking-[-0.03em] mb-12 sm:mb-16"
+          >
             Building practical networks, IoT, and digital products
-          </h1>
+          </PopcornText>
 
           {/* Filter Pills + Grid/List View Toggle */}
           <div className="flex flex-wrap items-center justify-between gap-6 mb-14 sm:mb-16">

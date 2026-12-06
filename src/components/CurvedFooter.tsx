@@ -8,6 +8,7 @@ import { DiagonalArrow } from "./Icons";
 import { MagneticButton } from "./MagneticButton";
 import { PortraitPlaceholder } from "./ProjectArtwork";
 import { TransitionLink } from "./TransitionProvider";
+import { PopcornText } from "./TextAnimations";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -137,13 +138,22 @@ export function CurvedFooter({ topBgColor = "#FFFFFF" }: CurvedFooterProps) {
                   variant="avatar"
                   className="w-16 h-16 sm:w-24 sm:h-24 shrink-0"
                 />
-                <h2 className="text-[clamp(3rem,7.8vw,6.75rem)] font-normal leading-[1.02] tracking-[-0.03em]">
+                <PopcornText
+                  as="h2"
+                  start="top 90%"
+                  className="text-[clamp(3rem,7.8vw,6.75rem)] font-normal leading-[1.02] tracking-[-0.03em]"
+                >
                   Let&apos;s work
-                </h2>
+                </PopcornText>
               </div>
-              <h2 className="text-[clamp(3rem,7.8vw,6.75rem)] font-normal leading-[1.02] tracking-[-0.03em]">
+              <PopcornText
+                as="h2"
+                start="top 90%"
+                delay={0.12}
+                className="text-[clamp(3rem,7.8vw,6.75rem)] font-normal leading-[1.02] tracking-[-0.03em]"
+              >
                 together
-              </h2>
+              </PopcornText>
             </div>
 
             <div className="hidden sm:block pb-3 text-white/80">

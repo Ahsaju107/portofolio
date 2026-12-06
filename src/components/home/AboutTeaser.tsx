@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROFILE } from "@/data/portfolio";
 import { MagneticButton } from "../MagneticButton";
 import { TransitionLink } from "../TransitionProvider";
+import { PopcornText, ScrollHighlightText } from "../TextAnimations";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,16 +47,22 @@ export function AboutTeaser() {
       <div className="max-w-[1400px] mx-auto px-6 sm:px-12 md:px-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left Statement */}
         <div className="lg:col-span-7">
-          <h2 className="text-3xl sm:text-4xl md:text-[46px] font-normal leading-[1.22] tracking-[-0.025em] text-[#1C1D20]">
+          <PopcornText
+            as="h2"
+            className="text-3xl sm:text-4xl md:text-[46px] font-normal leading-[1.22] tracking-[-0.025em] text-[#1C1D20]"
+          >
             {PROFILE.heroStatement}
-          </h2>
+          </PopcornText>
         </div>
 
         {/* Right Bio + Circular Magnetic About Me CTA */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-12">
-          <p className="text-lg sm:text-[19px] leading-[1.6] text-[#1C1D20]/80">
+          <ScrollHighlightText
+            as="p"
+            className="text-lg sm:text-[19px] leading-[1.6] text-[#1C1D20]/80"
+          >
             {PROFILE.heroBio}
-          </p>
+          </ScrollHighlightText>
 
           <div ref={buttonWrapRef} className="flex justify-start lg:justify-end">
             <MagneticButton

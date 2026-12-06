@@ -6,6 +6,7 @@ import { PROFILE } from "@/data/portfolio";
 import { DiagonalArrow } from "../Icons";
 import { MagneticButton } from "../MagneticButton";
 import { PortraitPlaceholder } from "../ProjectArtwork";
+import { PopcornText } from "../TextAnimations";
 
 interface FormState {
   name: string;
@@ -90,10 +91,14 @@ export function ContactClient() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
           {/* Left Column: Heading + Numbered Minimalist Form */}
           <div className="lg:col-span-8">
-            <h1 className="text-[clamp(3rem,6.8vw,5.75rem)] font-normal leading-[1.04] tracking-[-0.03em] mb-16 sm:mb-20">
+            <PopcornText
+              as="h1"
+              triggerOnScroll={false}
+              className="text-[clamp(3rem,6.8vw,5.75rem)] font-normal leading-[1.04] tracking-[-0.03em] mb-16 sm:mb-20"
+            >
               Let&apos;s start a <br className="hidden sm:block" />
               project together
-            </h1>
+            </PopcornText>
 
             {submitted ? (
               <div className="py-16 border-t border-b border-white/15">

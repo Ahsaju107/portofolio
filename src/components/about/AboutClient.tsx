@@ -20,6 +20,7 @@ import { DiagonalArrow, WireframeGlobe } from "../Icons";
 import { MagneticButton } from "../MagneticButton";
 import { CurvedFooter } from "../CurvedFooter";
 import { useSmoothScroll } from "../SmoothScrollProvider";
+import { PopcornText, ScrollHighlightText } from "../TextAnimations";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -305,9 +306,13 @@ export function AboutClient() {
         {/* 1. About Hero (White into #F1F1F1) */}
         <section className="w-full bg-white pt-36 sm:pt-44 pb-20 sm:pb-24">
           <div className="max-w-[1400px] mx-auto px-6 sm:px-12 md:px-20">
-            <h1 className="max-w-4xl text-[clamp(2.75rem,6.5vw,5.5rem)] font-normal leading-[1.06] tracking-[-0.03em]">
+            <PopcornText
+              as="h1"
+              triggerOnScroll={false}
+              className="max-w-4xl text-[clamp(2.75rem,6.5vw,5.5rem)] font-normal leading-[1.06] tracking-[-0.03em]"
+            >
               {PROFILE.aboutHeadline}
-            </h1>
+            </PopcornText>
           </div>
         </section>
 
@@ -324,17 +329,23 @@ export function AboutClient() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 sm:pt-12 pb-20 sm:pb-24">
               <div className="lg:col-span-5 flex items-start gap-4">
                 <DiagonalArrow direction="down-right" className="w-4 h-4 mt-1.5 text-[#1C1D20]/70" />
-                <p className="text-lg sm:text-xl leading-[1.65] text-[#1C1D20]/80 max-w-md">
+                <ScrollHighlightText
+                  as="p"
+                  className="text-lg sm:text-xl leading-[1.65] text-[#1C1D20]/80 max-w-md"
+                >
                   {PROFILE.aboutBio}
-                </p>
+                </ScrollHighlightText>
               </div>
             </div>
 
             {/* What I can help with */}
             <div>
-              <h2 className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-12 sm:mb-16">
+              <PopcornText
+                as="h2"
+                className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-12 sm:mb-16"
+              >
                 What I can help with <span className="text-[#6B7280]">...</span>
-              </h2>
+              </PopcornText>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12">
                 {SERVICES.map((service) => (
@@ -342,12 +353,18 @@ export function AboutClient() {
                     <p className="text-[11px] uppercase tracking-[0.08em] text-[#6B7280] pb-4 border-b border-[rgba(28,29,32,0.15)] mb-6">
                       {service.number}
                     </p>
-                    <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] mb-4">
+                    <PopcornText
+                      as="h3"
+                      className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] mb-4"
+                    >
                       {service.title}
-                    </h3>
-                    <p className="text-base sm:text-[17px] leading-[1.65] text-[#1C1D20]/75">
+                    </PopcornText>
+                    <ScrollHighlightText
+                      as="p"
+                      className="text-base sm:text-[17px] leading-[1.65] text-[#1C1D20]/75"
+                    >
                       {service.description}
-                    </p>
+                    </ScrollHighlightText>
                   </div>
                 ))}
               </div>
@@ -656,9 +673,12 @@ export function AboutClient() {
               <p className="text-[11px] uppercase tracking-[0.12em] text-[#6B7280] mb-3">
                 Penghargaan
               </p>
-              <h2 className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-12">
+              <PopcornText
+                as="h2"
+                className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-12"
+              >
                 Achievements
-              </h2>
+              </PopcornText>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {ACHIEVEMENTS.map((ach) => (
@@ -682,15 +702,21 @@ export function AboutClient() {
                         <span>{ach.level}</span>
                         <span>{ach.year}</span>
                       </div>
-                      <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] mb-2">
+                      <PopcornText
+                        as="h3"
+                        className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] mb-2"
+                      >
                         {ach.title}
-                      </h3>
+                      </PopcornText>
                       <p className="text-sm font-medium text-[#455CE9] mb-4">
                         {ach.subtitle} — {ach.organizer}
                       </p>
-                      <p className="text-sm sm:text-base text-[#1C1D20]/75 leading-relaxed">
+                      <ScrollHighlightText
+                        as="p"
+                        className="text-sm sm:text-base text-[#1C1D20]/75 leading-relaxed"
+                      >
                         {ach.description}
-                      </p>
+                      </ScrollHighlightText>
                     </div>
 
                     {ach.certificatePath && (
@@ -724,9 +750,12 @@ export function AboutClient() {
               <p className="text-[11px] uppercase tracking-[0.12em] text-[#6B7280] mb-3">
                 Sertifikasi
               </p>
-              <h2 className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-12">
+              <PopcornText
+                as="h2"
+                className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-12"
+              >
                 Certificates
-              </h2>
+              </PopcornText>
 
               <div className="border-t border-[rgba(28,29,32,0.15)]">
                 {CERTIFICATES.map((cert) => (
@@ -735,9 +764,12 @@ export function AboutClient() {
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-7 border-b border-[rgba(28,29,32,0.15)]"
                   >
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-normal tracking-[-0.02em]">
+                      <PopcornText
+                        as="h3"
+                        className="text-xl sm:text-2xl font-normal tracking-[-0.02em]"
+                      >
                         {cert.title}
-                      </h3>
+                      </PopcornText>
                       <p className="text-sm text-[#6B7280] mt-1">
                         {cert.issuer} · {cert.year} · {cert.credentialNote}
                       </p>
