@@ -146,9 +146,15 @@ export const PROJECTS: Project[] = [
     gallery: [
       "/images/projects/e-trashbin_1.jpg",
       "/images/projects/e-trashbin_2.jpg",
+      "/images/projects/e-trashbin_3.png",
+      "/images/projects/e-trashbin_4.png",
+      "/images/projects/e-trashbin_5.png",
+      "/images/projects/e-trashbin_6.png",
+      "/images/projects/e-trashbin_7.png",
+      "/images/projects/e-trashbin_8.png",
     ],
     artworkTheme: "emerald",
-    repoUrl: "https://github.com",
+    repoUrl: "https://github.com/Ahsaju107/iot-project-etrashbin",
     featured: true,
   },
   {

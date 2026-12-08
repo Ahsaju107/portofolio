@@ -5,14 +5,13 @@ import gsap from "gsap";
 import { LayoutGrid, List } from "lucide-react";
 import {
   PROJECTS,
-  type Project,
   type ProjectFilterCategory,
 } from "@/data/portfolio";
 import { MagneticButton } from "../MagneticButton";
 import { ProjectArtwork } from "../ProjectArtwork";
-import { ProjectDetailModal } from "../ProjectDetailModal";
 import { CurvedFooter } from "../CurvedFooter";
 import { PopcornText } from "../TextAnimations";
+import { TransitionLink } from "../TransitionProvider";
 
 type FilterOption = "All" | ProjectFilterCategory;
 
@@ -22,7 +21,6 @@ export function WorkClient() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [hovered, setHovered] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const pageRef = useRef<HTMLDivElement | null>(null);
   const cursorRef = useRef<HTMLDivElement | null>(null);
@@ -170,13 +168,13 @@ export function WorkClient() {
           {viewMode === "grid" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 sm:gap-y-16">
               {filteredProjects.map((project) => (
-                <button
+                <TransitionLink
                   key={project.id}
-                  type="button"
+                  href={`/work/${project.slug}`}
+                  label={project.title}
                   onMouseEnter={() => setHovered(true)}
                   onMouseLeave={() => setHovered(false)}
-                  onClick={() => setSelectedProject(project)}
-                  className="group text-left cursor-pointer"
+                  className="group block text-left cursor-pointer"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F1F1] mb-5">
                     <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
@@ -207,7 +205,7 @@ export function WorkClient() {
                       </span>
                     ))}
                   </div>
-                </button>
+                </TransitionLink>
               ))}
             </div>
           ) : (
@@ -220,12 +218,12 @@ export function WorkClient() {
                 <span className="col-span-1 text-right">Year</span>
               </div>
               {filteredProjects.map((project) => (
-                <button
+                <TransitionLink
                   key={project.id}
-                  type="button"
+                  href={`/work/${project.slug}`}
+                  label={project.title}
                   onMouseEnter={() => setHovered(true)}
                   onMouseLeave={() => setHovered(false)}
-                  onClick={() => setSelectedProject(project)}
                   className="group w-full text-left grid grid-cols-1 sm:grid-cols-12 items-center gap-2 py-8 border-b border-[rgba(28,29,32,0.15)] cursor-pointer"
                 >
                   <span className="sm:col-span-5 text-2xl sm:text-3xl font-normal tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-2">
@@ -240,7 +238,7 @@ export function WorkClient() {
                   <span className="sm:col-span-1 text-sm text-[#6B7280] sm:text-right">
                     {project.year}
                   </span>
-                </button>
+                </TransitionLink>
               ))}
             </div>
           )}
@@ -286,11 +284,6 @@ export function WorkClient() {
       </div>
 
       <CurvedFooter topBgColor="#FFFFFF" />
-
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </>
   );
 }

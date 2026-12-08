@@ -59,7 +59,10 @@ export function Navbar() {
       {/* Desktop Navigation */}
       <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8">
         {NAV_LINKS.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive =
+            item.href === "/work"
+              ? pathname.startsWith("/work")
+              : pathname === item.href;
           return (
             <MagneticButton
               key={item.href}

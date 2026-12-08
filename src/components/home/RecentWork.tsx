@@ -2,10 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { PROJECTS, type Project } from "@/data/portfolio";
+import { PROJECTS } from "@/data/portfolio";
 import { MagneticButton } from "../MagneticButton";
 import { ProjectArtwork } from "../ProjectArtwork";
-import { ProjectDetailModal } from "../ProjectDetailModal";
 import { TransitionLink } from "../TransitionProvider";
 
 export function RecentWork() {
@@ -14,7 +13,6 @@ export function RecentWork() {
     active: false,
     index: 0,
   });
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const containerRef = useRef<HTMLElement | null>(null);
   const modalPreviewRef = useRef<HTMLDivElement | null>(null);
@@ -95,12 +93,12 @@ export function RecentWork() {
           {/* Desktop Editorial Rows */}
           <div className="hidden md:block border-t border-[rgba(28,29,32,0.15)]">
             {featuredProjects.map((project, index) => (
-              <button
+              <TransitionLink
                 key={project.id}
-                type="button"
+                href={`/work/${project.slug}`}
+                label={project.title}
                 onMouseEnter={() => setModalState({ active: true, index })}
                 onMouseLeave={() => setModalState((prev) => ({ ...prev, active: false }))}
-                onClick={() => setSelectedProject(project)}
                 className="group w-full text-left flex items-center justify-between py-11 lg:py-12 px-4 border-b border-[rgba(28,29,32,0.15)] transition-colors cursor-pointer"
               >
                 <span className="text-5xl lg:text-[68px] font-normal tracking-[-0.03em] text-[#1C1D20] transition-all duration-400 group-hover:-translate-x-3 group-hover:opacity-45">
@@ -109,18 +107,18 @@ export function RecentWork() {
                 <span className="text-base lg:text-lg text-[#1C1D20]/80 transition-all duration-400 group-hover:translate-x-3 group-hover:opacity-45">
                   {project.category}
                 </span>
-              </button>
+              </TransitionLink>
             ))}
           </div>
 
           {/* Mobile / Touch Card Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:hidden">
             {featuredProjects.map((project) => (
-              <button
+              <TransitionLink
                 key={project.id}
-                type="button"
-                onClick={() => setSelectedProject(project)}
-                className="text-left group cursor-pointer"
+                href={`/work/${project.slug}`}
+                label={project.title}
+                className="block text-left group cursor-pointer"
               >
                 <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden mb-4">
                   <ProjectArtwork project={project} compact />
@@ -129,7 +127,7 @@ export function RecentWork() {
                   {project.title}
                 </h3>
                 <p className="text-sm text-[#6B7280]">{project.category}</p>
-              </button>
+              </TransitionLink>
             ))}
           </div>
 
@@ -193,11 +191,6 @@ export function RecentWork() {
           View
         </div>
       </section>
-
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </>
   );
 }
