@@ -116,6 +116,7 @@ export const PROFILE = {
   email: "ahmadsaddam1112@gmail.com",
   phone: "+62 896-7653-5475",
   heroImage: "/images/hero_image.png" as string | null,
+  heroHoverImage: "/images/hero_decade.png" as string | null,
   avatar: "/images/profile_image.jpeg" as string | null,
   edition: "2026 © Edition",
   timezone: "Asia/Jakarta",

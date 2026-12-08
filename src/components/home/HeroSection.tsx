@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROFILE } from "@/data/portfolio";
 import { DiagonalArrow, WireframeGlobe } from "../Icons";
-import { PortraitPlaceholder } from "../ProjectArtwork";
+import { HeroPortrait } from "./HeroPortrait";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,12 +79,12 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative w-full h-[100svh] min-h-[640px] bg-[#1C1D20] text-white overflow-hidden flex flex-col justify-end"
     >
-      {/* Centered Portrait Placeholder with Scroll Parallax */}
+      {/* Centered Portrait with Scroll Parallax & Decade Henshin Hover */}
       <div
         ref={portraitRef}
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-4 sm:top-8 flex items-end justify-center z-0"
+        className="absolute inset-x-0 bottom-0 top-4 sm:top-8 flex items-end justify-center z-0"
       >
-        <PortraitPlaceholder variant="hero" className="w-full h-full max-w-[1200px]" />
+        <HeroPortrait />
       </div>
 
       {/* Left Floating Location Pill (flat left edge, rounded right) */}
@@ -114,7 +114,7 @@ export function HeroSection() {
       </div>
 
       {/* Bottom Infinite Horizontal Marquee */}
-      <div className="relative z-10 w-full overflow-hidden pb-6 sm:pb-8 select-none">
+      <div className="pointer-events-none relative z-10 w-full overflow-hidden pb-6 sm:pb-8 select-none">
         <div ref={sliderRef} className="relative whitespace-nowrap flex">
           <span
             ref={firstTextRef}
