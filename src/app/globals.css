@@ -74,10 +74,3 @@ body {
 .animate-spin-slow {
   animation: spin-slow 12s linear infinite;
 }
-
-@media (hover: hover) and (pointer: fine) {
-  html.custom-cursor-active,
-  html.custom-cursor-active * {
-    cursor: none !important;
-  }
-}
