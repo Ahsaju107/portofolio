@@ -1,4 +1,4 @@
-export type ProjectFilterCategory = "IoT" | "Networking" | "Web Dev";
+export type ProjectFilterCategory = "IoT" | "Networking" | "Web Dev" | "Robotic";
 
 export type ArtworkTheme = "emerald" | "blue" | "violet" | "crimson";
 
@@ -60,11 +60,18 @@ export interface AchievementItem {
   certificatePath?: string;
 }
 
+export type CertificateCategory =
+  | "Networking"
+  | "Cybersecurity"
+  | "Web & IoT"
+  | "Competition";
+
 export interface CertificateItem {
   id: string;
   title: string;
   issuer: string;
   year: string;
+  category?: CertificateCategory;
   credentialNote: string;
   verifyUrl: string;
   isPdf?: boolean;
@@ -140,7 +147,7 @@ export const PROJECTS: Project[] = [
     summary:
       "Smart automated waste sorting system powered by ESP32, ultrasonic/inductive sensors, and a real-time web monitoring dashboard.",
     description:
-      "Designed and built an automated smart waste bin capable of classifying metallic and non-metallic waste using embedded sensors and servo actuation. Telemetry data including bin capacity and sorting counts are streamed in real time to a web monitoring dashboard.",
+      "Designed and built an automated smart waste bin capable of classifying organic, inorganic, and metallic waste using AI classification immage, and embedded sensors. Telemetry data including bin capacity and sorting counts are streamed in real time to a web monitoring dashboard.",
     techStack: ["ESP32", "C++ / Arduino", "MQTT / HTTP", "Web Dashboard", "Sensors"],
     image: "/images/projects/e-trashbin_1.jpg",
     gallery: [
@@ -158,20 +165,66 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    id: "website-eskul-iot",
-    slug: "website-eskul-iot",
-    title: "Website Eskul IoT Sekolah",
-    category: "Frontend & Web Development",
-    filterCategory: "Web Dev",
-    year: "2025",
-    role: "Lead Frontend Developer",
+    id: "obstacle_car_robot",
+    slug: "obstacle_car_robot",
+    title: "Robot Car Avoids Obstacle",
+    category: "Embedded Robotics & Automation",
+    filterCategory: "Robotic",
+    year: "2026",
+    role: "Embedded & Robotics Engineer",
     summary:
-      "Dedicated multi-page web platform for SMKN 1 Palasah's IoT extracurricular club featuring member showcase, projects, and activity logs.",
+      "Autonomous two-deck ESP32 obstacle-avoiding robot car built with an L298N motor driver, ultrasonic distance sensing, and dual bumper switches.",
     description:
-      "Built a clean, fast web portal for SMKN 1 Palasah's IoT extracurricular organization to document hardware prototypes, publish learning modules, and streamline student onboarding.",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Responsive UI"],
-    // Replace with "/images/projects/eskul-iot.jpg" once available
-    image: null,
+      "Designed and built a two-deck autonomous robot car from the ground up using an ESP32 microcontroller. The vehicle navigates forward autonomously, detects nearby obstacles through an ultrasonic distance sensor and dual mechanical bumper switches, pauses to scan both sides, and steers toward the clearest path while showing live telemetry on an onboard OLED display.",
+    techStack: [
+      "ESP32",
+      "C++ / Arduino",
+      "L298N Motor Driver",
+      "Ultrasonic Sensor",
+      "OLED Display",
+      "PWM Control",
+    ],
+    image: "/images/projects/obstacle_robot_car_1.png",
+    gallery: [
+      "/images/projects/obstacle_robot_car_1.png",
+      "/images/projects/obstacle_robot_car_2.png",
+      "/images/projects/obstacle_robot_car_3.png",
+      "/images/projects/obstacle_robot_car_4.png",
+      "/images/projects/obstacle_robot_car_5.png",
+    ],
+    artworkTheme: "blue",
+    repoUrl: "https://github.com",
+    featured: true,
+  },
+  {
+    id: "freestyle_drone",
+    slug: "freestyle_drone",
+    title: "Freestyle Drone",
+    category: "UAV & Flight Control Systems",
+    filterCategory: "Robotic",
+    year: "2026",
+    role: "Drone & Embedded Systems Engineer",
+    summary:
+      "Custom 5-inch freestyle quadcopter powered by a Betaflight F405 flight controller, 4-in-1 ESC, 2207 brushless motors, and a 6S LiPo battery.",
+    description:
+      "Engineered and assembled a 5-inch freestyle quadcopter featuring four 2207 brushless motors with CW/CCW tri-blade propellers, a 4-in-1 ESC, a Betaflight F405 flight controller, RC receiver, and a 6S power system. Configured and tuned flight stabilization, hover throttle, thrust-to-weight balance, and flight responsiveness across Angle, Acro, and Altitude-Hold modes.",
+    techStack: [
+      "Betaflight F405",
+      "4-in-1 ESC",
+      "2207 Brushless Motors",
+      "6S LiPo",
+      "PID Tuning",
+      "RC Telemetry",
+    ],
+    image: "/images/projects/freestyle_drone_1.png",
+    gallery: [
+      "/images/projects/freestyle_drone_1.png",
+      "/images/projects/freestyle_drone_2.png",
+      "/images/projects/freestyle_drone_3.png",
+      "/images/projects/freestyle_drone_4.png",
+      "/images/projects/freestyle_drone_5.png",
+      "/images/projects/freestyle_drone_6.png",
+    ],
     artworkTheme: "blue",
     repoUrl: "https://github.com",
     featured: true,
@@ -196,9 +249,9 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    id: "ctf-educational-platform",
-    slug: "ctf-educational-platform",
-    title: "CTF Educational Platform",
+    id: "mirai-ctf",
+    slug: "mirai-ctf",
+    title: "MiraiCTF",
     category: "Full-Stack Web Development",
     filterCategory: "Web Dev",
     year: "2026",
@@ -240,7 +293,7 @@ export const SERVICES: ServiceItem[] = [
 export const EDUCATION: EducationItem[] = [
   {
     id: "smkn-1-palasah",
-    period: "2023 – 2025",
+    period: "2023 – 2026",
     institution: "SMKN 1 Palasah",
     shortName: "SMKN 1 Palasah",
     degree: "Teknik Komputer dan Jaringan (TKJ)",
@@ -259,7 +312,7 @@ export const EDUCATION: EducationItem[] = [
     period: "2026 – Present",
     institution: "Politeknik Elektronika Negeri Surabaya (PENS)",
     shortName: "PENS Surabaya",
-    degree: "Internet Engineering Technology (IET)",
+    degree: "BASc, Internet Engineering Technology",
     location: "Surabaya, East Java",
     logo: "/images/logo/logo_PENS.png",
     description:
@@ -275,7 +328,7 @@ export const EDUCATION: EducationItem[] = [
 export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "pkl-palindo",
-    period: "2024",
+    period: "2025",
     role: "Network & ISP Technical Intern (PKL)",
     organization: "Pangkalan Lintas Data (PALINDO)",
     location: "Cirebon, ID",
@@ -300,7 +353,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: "competition-engineer",
-    period: "2024 – 2025",
+    period: "2025",
     role: "Systems & IoT Competition Engineer",
     organization: "LKS ITNSA & IONIC National Team",
     location: "Majalengka & Surabaya",
@@ -345,6 +398,7 @@ export const CERTIFICATES: CertificateItem[] = [
     title: "Spec-Driven Development & Modern Web Programming",
     issuer: "Dicoding Indonesia",
     year: "2025",
+    category: "Web & IoT",
     credentialNote: "Verified Course Certificate (PDF)",
     verifyUrl: "/images/certificates/sertifikat_course_specDriven_dicoding.pdf",
     isPdf: true,
@@ -354,6 +408,7 @@ export const CERTIFICATES: CertificateItem[] = [
     title: "LKS ITNSA — IT Network Systems Administration (1st Place)",
     issuer: "Dinas Pendidikan Kab. Majalengka",
     year: "2025",
+    category: "Competition",
     credentialNote: "Official Competition Certificate",
     verifyUrl: "/images/certificates/sertifikat_ITNSA.jpg",
   },
@@ -362,16 +417,27 @@ export const CERTIFICATES: CertificateItem[] = [
     title: "IONIC National IoT Innovation Competition (3rd Place)",
     issuer: "Politeknik Elektronika Negeri Surabaya",
     year: "2025",
+    category: "Competition",
     credentialNote: "National Award Certificate",
     verifyUrl: "/images/certificates/certificate_IONIC.jpg",
   },
   {
-    id: "cert-networking-placeholder",
-    title: "Networking & Linux Server Administration",
-    issuer: "Cisco Networking Academy / Lab (Placeholder)",
-    year: "2025",
-    credentialNote: "Replace with credential URL when ready",
-    verifyUrl: "#",
+    id: "network-address-basic-troubleshooting",
+    title: "Network Addressing and Basic Troubleshooting",
+    issuer: "Cisco Networking Academy",
+    year: "2026",
+    category: "Networking",
+    credentialNote: "Cisco NetAcad Certificate",
+    verifyUrl: "/images/certificates/Network_Addressing_and_Basic_Troubleshooting.pdf",
+  },
+  {
+    id: "introduce-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    year: "2024",
+    category: "Cybersecurity",
+    credentialNote: "Cisco NetAcad Certificate",
+    verifyUrl: "/images/certificates/Introduction_to_Cybersecurity.pdf",
   },
 ];
 
@@ -381,8 +447,11 @@ export const TECH_STACK: string[] = [
   "Tailwind CSS",
   "GSAP",
   "Cisco Networking",
+  "Mikrotik",
+  "Routing / Switching",
   "Linux Server",
   "ESP32 / IoT",
   "PHP",
   "MySQL",
+  "Supabase",
 ];

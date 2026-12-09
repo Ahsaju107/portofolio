@@ -15,7 +15,7 @@ import { TransitionLink } from "../TransitionProvider";
 
 type FilterOption = "All" | ProjectFilterCategory;
 
-const FILTERS: FilterOption[] = ["All", "IoT", "Networking", "Web Dev"];
+const FILTERS: FilterOption[] = ["All", "IoT", "Robotic", "Networking", "Web Dev"];
 
 export function WorkClient() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
@@ -40,6 +40,7 @@ export function WorkClient() {
     return {
       All: PROJECTS.length,
       IoT: PROJECTS.filter((p) => p.filterCategory === "IoT").length,
+      Robotic: PROJECTS.filter((p) => p.filterCategory === "Robotic").length,
       Networking: PROJECTS.filter((p) => p.filterCategory === "Networking").length,
       "Web Dev": PROJECTS.filter((p) => p.filterCategory === "Web Dev").length,
     } satisfies Record<FilterOption, number>;

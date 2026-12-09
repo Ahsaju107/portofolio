@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,6 +15,7 @@ import {
   PROFILE,
   SERVICES,
   TECH_STACK,
+  type CertificateCategory,
 } from "@/data/portfolio";
 import { DiagonalArrow, WireframeGlobe } from "../Icons";
 import { MagneticButton } from "../MagneticButton";
@@ -23,6 +24,15 @@ import { useSmoothScroll } from "../SmoothScrollProvider";
 import { PopcornText, ScrollHighlightText } from "../TextAnimations";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
+
+const INITIAL_CERT_LIMIT = 5;
+const CERT_CATEGORY_ORDER: CertificateCategory[] = [
+  "Networking",
+  "Cybersecurity",
+  "Web & IoT",
+  "Competition",
+];
+type CertFilterOption = "All" | CertificateCategory;
 
 interface ExperiencePanelTheme {
   section: string;
@@ -79,8 +89,42 @@ export function AboutClient() {
     title: string;
     path: string;
   } | null>(null);
+  const [activeCertCategory, setActiveCertCategory] =
+    useState<CertFilterOption>("All");
+  const [showAllCertificates, setShowAllCertificates] = useState(false);
 
   const { stopScroll, startScroll } = useSmoothScroll();
+
+  const certCounts = useMemo(() => {
+    const counts: Record<CertFilterOption, number> = {
+      All: CERTIFICATES.length,
+      Networking: 0,
+      Cybersecurity: 0,
+      "Web & IoT": 0,
+      Competition: 0,
+    };
+    for (const cert of CERTIFICATES) {
+      if (cert.category) {
+        counts[cert.category] += 1;
+      }
+    }
+    return counts;
+  }, []);
+
+  const availableCertCategories = useMemo<CertFilterOption[]>(() => {
+    const present = CERT_CATEGORY_ORDER.filter((cat) => certCounts[cat] > 0);
+    return ["All", ...present];
+  }, [certCounts]);
+
+  const filteredCertificates = useMemo(() => {
+    if (activeCertCategory === "All") return CERTIFICATES;
+    return CERTIFICATES.filter((c) => c.category === activeCertCategory);
+  }, [activeCertCategory]);
+
+  const visibleCertificates = useMemo(() => {
+    if (showAllCertificates) return filteredCertificates;
+    return filteredCertificates.slice(0, INITIAL_CERT_LIMIT);
+  }, [filteredCertificates, showAllCertificates]);
 
   useEffect(() => {
     if (!previewCert) return;
@@ -752,24 +796,56 @@ export function AboutClient() {
               </p>
               <PopcornText
                 as="h2"
-                className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-12"
+                className="text-4xl sm:text-[52px] font-normal tracking-[-0.03em] mb-8 sm:mb-10"
               >
                 Certificates
               </PopcornText>
 
+              {availableCertCategories.length > 2 && (
+                <div className="flex flex-wrap items-center gap-2.5 mb-8 sm:mb-10">
+                  {availableCertCategories.map((category) => {
+                    const isActive = activeCertCategory === category;
+                    return (
+                      <MagneticButton
+                        key={category}
+                        onClick={() => {
+                          setActiveCertCategory(category);
+                          setShowAllCertificates(false);
+                          requestAnimationFrame(() => ScrollTrigger.refresh());
+                        }}
+                        liquidFill={!isActive}
+                        liquidColor="#455CE9"
+                        strength={0.22}
+                        className={`px-5 py-2.5 rounded-full border text-xs sm:text-sm transition-colors ${
+                          isActive
+                            ? "bg-[#1C1D20] text-white border-[#1C1D20]"
+                            : "bg-transparent text-[#1C1D20] border-[rgba(28,29,32,0.2)] hover:text-white"
+                        }`}
+                      >
+                        <span className="inline-flex items-start gap-1">
+                          <span>{category}</span>
+                          {category !== "All" && (
+                            <sup className="text-[10px] opacity-65 mt-0.5">
+                              {certCounts[category]}
+                            </sup>
+                          )}
+                        </span>
+                      </MagneticButton>
+                    );
+                  })}
+                </div>
+              )}
+
               <div className="border-t border-[rgba(28,29,32,0.15)]">
-                {CERTIFICATES.map((cert) => (
+                {visibleCertificates.map((cert) => (
                   <div
                     key={cert.id}
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-7 border-b border-[rgba(28,29,32,0.15)]"
                   >
                     <div>
-                      <PopcornText
-                        as="h3"
-                        className="text-xl sm:text-2xl font-normal tracking-[-0.02em]"
-                      >
+                      <h3 className="text-xl sm:text-2xl font-normal tracking-[-0.02em]">
                         {cert.title}
-                      </PopcornText>
+                      </h3>
                       <p className="text-sm text-[#6B7280] mt-1">
                         {cert.issuer} · {cert.year} · {cert.credentialNote}
                       </p>
@@ -798,6 +874,32 @@ export function AboutClient() {
                   </div>
                 ))}
               </div>
+
+              {filteredCertificates.length > INITIAL_CERT_LIMIT && (
+                <div className="mt-10 flex justify-center">
+                  <MagneticButton
+                    onClick={() => {
+                      setShowAllCertificates((prev) => !prev);
+                      requestAnimationFrame(() => ScrollTrigger.refresh());
+                    }}
+                    liquidFill
+                    liquidColor="#455CE9"
+                    strength={0.28}
+                    className="px-7 py-3.5 rounded-full border border-[rgba(28,29,32,0.2)] text-[#1C1D20] hover:text-white text-sm sm:text-base transition-colors"
+                  >
+                    {showAllCertificates ? (
+                      <span>Show less</span>
+                    ) : (
+                      <span className="inline-flex items-start gap-1">
+                        <span>Show all certificates</span>
+                        <sup className="text-[11px] opacity-65 mt-0.5">
+                          {filteredCertificates.length}
+                        </sup>
+                      </span>
+                    )}
+                  </MagneticButton>
+                </div>
+              )}
             </div>
 
             {/* Core Competencies / Tech Stack */}
