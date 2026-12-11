@@ -193,7 +193,7 @@ export const PROJECTS: Project[] = [
       "/images/projects/obstacle_robot_car_5.png",
     ],
     artworkTheme: "blue",
-    repoUrl: "https://github.com",
+    repoUrl: "https://github.com/Ahsaju107/esp32-obstacle-avoiding-robot",
     featured: true,
   },
   {
@@ -226,7 +226,7 @@ export const PROJECTS: Project[] = [
       "/images/projects/freestyle_drone_6.png",
     ],
     artworkTheme: "blue",
-    repoUrl: "https://github.com",
+    repoUrl: "https://github.com/Ahsaju107/esp32c3-freestyle-quad",
     featured: true,
   },
   {
